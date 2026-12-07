@@ -6,48 +6,11 @@
   <meta name="description" content="Event Gumbo brings the people, places, and details for your event together in one simple place." />
   <meta name="theme-color" content="#f4efe5" />
   <title>Event Gumbo | Everything your event needs</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .mix-core {
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      align-items: center;
-      justify-items: center;
-      text-align: center;
-      transform: none;
-    }
-    .core-topline {
-      width: 100%;
-      text-align: center;
-    }
-    .core-count {
-      align-self: center;
-      justify-self: center;
-      display: flex;
-      width: 100%;
-      min-width: 0;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .core-count span,
-    .core-count small {
-      display: block;
-      width: 100%;
-      text-align: center;
-    }
-    .core-count span {
-      font-variant-numeric: tabular-nums;
-    }
-    .core-footer {
-      width: 100%;
-      align-self: end;
-    }
-  </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -55,17 +18,14 @@
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Event Gumbo home">
-      <span class="brand-mark" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </span>
-      <span class="brand-name">Event Gumbo</span>
+      <img class="brand-logo" src="/assets/brand/event-gumbo-logo-horizontal.svg" alt="Event Gumbo" width="178" height="58">
     </a>
     <nav class="desktop-nav" aria-label="Primary navigation">
       <a href="#how">How it works</a>
       <a href="#pros">For pros</a>
-      <a href="#early-access">Get early access</a>
+      <a href="/app">Explore services</a>
     </nav>
-    <a class="header-cta" href="#early-access">Join the list</a>
+    <a class="header-cta" href="/app">Find your people <svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
   </header>
 
   <main id="top">
@@ -78,11 +38,11 @@
         <form class="plan-box" id="plan-form">
           <div class="field field-main">
             <label for="event-type">What are you planning?</label>
-            <input id="event-type" name="event-type" type="text" placeholder="A rooftop birthday for 80 people" autocomplete="off" />
+            <input id="event-type" name="event-type" type="text" required maxlength="120" placeholder="A rooftop birthday for 80 people" autocomplete="off" />
           </div>
           <div class="field compact-field">
             <label for="location">Where?</label>
-            <input id="location" name="location" type="text" placeholder="Miami, FL" autocomplete="address-level2" />
+            <input id="location" name="location" type="text" maxlength="100" placeholder="Miami, FL" autocomplete="address-level2" />
           </div>
           <button type="submit" class="primary-button">
             <span>Start the mix</span>
@@ -92,23 +52,23 @@
         <p class="microcopy">No endless calls. No mystery pricing. No crossed fingers.</p>
       </div>
 
-      <div class="mix-stage reveal" aria-label="Event services coming together">
+      <div class="mix-stage reveal" aria-label="Interactive sample event mix">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
         <div class="mix-core">
           <div class="core-topline">YOUR EVENT MIX</div>
-          <div class="core-count"><span id="mix-count">06</span><small>pieces ready</small></div>
+          <div class="core-count"><span id="mix-count">06</span><small>services selected</small></div>
           <div class="core-footer">
-            <span>Miami</span>
-            <span>Sep 18</span>
+            <span>Example</span>
+            <span>event</span>
           </div>
         </div>
-        <button class="mix-chip chip-one" data-label="Live music"><span>♫</span> Live music</button>
-        <button class="mix-chip chip-two" data-label="Photo"><span>◉</span> Photo</button>
-        <button class="mix-chip chip-three" data-label="Drinks"><span>✦</span> Drinks</button>
-        <button class="mix-chip chip-four" data-label="Lighting"><span>⌁</span> Lighting</button>
-        <button class="mix-chip chip-five" data-label="Food"><span>◇</span> Food</button>
-        <button class="mix-chip chip-six" data-label="Venue"><span>⌂</span> Venue</button>
+        <button class="mix-chip chip-one" type="button" aria-pressed="true" data-label="Live music"><span>♫</span> Live music</button>
+        <button class="mix-chip chip-two" type="button" aria-pressed="true" data-label="Photo"><span>◉</span> Photo</button>
+        <button class="mix-chip chip-three" type="button" aria-pressed="true" data-label="Drinks"><span>✦</span> Drinks</button>
+        <button class="mix-chip chip-four" type="button" aria-pressed="true" data-label="Lighting"><span>⌁</span> Lighting</button>
+        <button class="mix-chip chip-five" type="button" aria-pressed="true" data-label="Food"><span>◇</span> Food</button>
+        <button class="mix-chip chip-six" type="button" aria-pressed="true" data-label="Venue"><span>⌂</span> Venue</button>
         <div class="stage-note">Tap a piece to remix</div>
       </div>
     </section>
@@ -153,10 +113,10 @@
           <div class="step-number">03</div>
           <div class="step-visual visual-check" aria-hidden="true">
             <div class="check-ring"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/></svg></div>
-            <span>BOOKING BACKED</span>
+            <span>PLAN TOGETHER</span>
           </div>
-          <h3>Book it. We back it.</h3>
-          <p>Keep payments, messages, schedules, and backup support together through event day.</p>
+          <h3>Agree. Reserve. Celebrate.</h3>
+          <p>Compare a clear quote, reserve the date, and get your provider’s confirmation. Keep the conversation with the plan.</p>
         </article>
       </div>
     </section>
@@ -166,11 +126,11 @@
         <p class="eyebrow light">BUILT FOR THE WHOLE EVENT</p>
         <h2>The people who make it happen deserve better tools too.</h2>
         <p>Event Gumbo gives great event pros a cleaner way to get discovered, send real quotes, manage bookings, and build lasting client relationships.</p>
-        <a href="#early-access" class="text-link">Join as an event pro <span>↗</span></a>
+        <a href="/app?view=events" class="text-link">Join as an event pro <span><svg class="inline-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span></a>
       </div>
       <div class="feature-board reveal" aria-label="Provider booking dashboard preview">
         <div class="board-header">
-          <span>NEW REQUEST</span>
+          <span>SAMPLE REQUEST</span>
           <span class="status-pill">GOOD FIT</span>
         </div>
         <div class="board-title">Sunset product launch</div>
@@ -179,7 +139,7 @@
           <div class="match-score"><strong>94%</strong><small>match</small></div>
           <div class="match-reasons"><span>Budget fits</span><span>Date open</span><span>12 miles away</span></div>
         </div>
-        <div class="board-actions"><button>Pass</button><button class="send-quote">Send a quote</button></div>
+        <div class="board-actions"><a href="/app">Explore</a><a class="send-quote" href="/app?view=events">Manage services</a></div>
       </div>
     </section>
 
@@ -196,12 +156,12 @@
         <article class="trust-item reveal">
           <span class="trust-icon">◎</span>
           <h3>People you can trust</h3>
-          <p>Better profiles, meaningful reviews, and verification where it matters.</p>
+          <p>Get to know your provider, ask questions, and agree on clear details before you confirm.</p>
         </article>
         <article class="trust-item reveal">
           <span class="trust-icon">↻</span>
-          <h3>Support when plans change</h3>
-          <p>Help before event day, not just a refund after something goes wrong.</p>
+          <h3>Room for real conversations</h3>
+          <p>Keep your questions and updates in one place, directly with your event provider.</p>
         </article>
       </div>
     </section>
@@ -213,8 +173,8 @@
         <p class="eyebrow">COMING TO THE FIRST CITIES SOON</p>
         <h2>Let’s get something<br>good cooking.</h2>
         <p>Join the early list for launch access, local updates, and a chance to shape what we build.</p>
-        <form class="signup-form" name="early-access" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="early-access" />
+        <form class="signup-form" name="early-access" method="POST" action="/api/waitlist">
+
           <p class="hidden-field"><label>Do not fill this out: <input name="bot-field" /></label></p>
           <label class="sr-only" for="email">Email address</label>
           <input id="email" name="email" type="email" placeholder="you@email.com" required />
@@ -225,18 +185,17 @@
           </select>
           <button type="submit">Get early access</button>
         </form>
-        <p class="form-note" id="form-note">No spam. Just the good stuff.</p>
+        <p class="form-note" id="form-note" role="status">No spam. Just the good stuff.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="brand footer-brand" href="#top">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="brand-name">Event Gumbo</span>
+      <img class="brand-logo" src="/assets/brand/event-gumbo-logo-horizontal.svg" alt="Event Gumbo" width="164" height="54">
     </a>
     <p>Everything your event needs. In the mix.</p>
-    <div class="footer-links"><a href="#how">How it works</a><a href="#pros">For pros</a><a href="#early-access">Early access</a></div>
+    <div class="footer-links"><a href="/app">Explore</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
     <span class="copyright">© <span id="year"></span> Event Gumbo</span>
   </footer>
 
