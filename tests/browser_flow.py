@@ -76,7 +76,7 @@ with tempfile.TemporaryDirectory(prefix='eventgumbo-ui-') as directory:
             checked('No horizontal page overflow at 320, 390, 768 and 1440 CSS pixels')
             page.get_by_role('button', name='Food', exact=True).click()
             expect(page.locator('.service-card')).to_have_count(1)
-            page.get_by_role('button', name='All services').click()
+            page.get_by_role('button', name='All services', exact=True).click()
             page.get_by_label('Search services', exact=True).fill('no such provider')
             page.get_by_role('button', name='Find services').click()
             expect(page.get_by_role('heading', name='A fresh mix is out there.')).to_be_visible()
