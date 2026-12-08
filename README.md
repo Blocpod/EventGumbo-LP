@@ -12,7 +12,7 @@ Use **Node.js 24.22.3 or a newer patched Node 24 release**.
 npm start
 ```
 
-Open `http://127.0.0.1:3000` for the original landing page, or `http://127.0.0.1:3000/app` for the application. No npm runtime packages, payment credentials, or external database service are required.
+Open `http://127.0.0.1:3000` for the landing page, or `http://127.0.0.1:3000/app` for the application. No npm runtime packages, payment credentials, or external database service are required.
 
 Create a planner account to organize an event. Create a separate professional account to publish a service and receive requests. No default account or shared demo password is provided. Eight clearly labeled fictional profiles illustrate public discovery in development; they cannot receive booking requests.
 
@@ -30,7 +30,7 @@ The local database persists under `.blocpod/runtime/`. Set `DATA_DIR` to a priva
 - Account data downloads and password-confirmed account deletion after active bookings are cancelled.
 - A payment-details screen that clearly shows checkout is disconnected and bookings remain unpaid.
 
-The interface retains the original brand artwork with a restrained green and off-white visual system. It uses a plain sans-serif typeface, 18px body text and card descriptions, 16px controls and form labels, and 14px secondary metadata, all expressed in relative units. Phone layouts use one service card per row; larger text can reflow navigation and cards instead of squeezing them. Service illustrations represent categories rather than real provider photographs.
+The Liquid Social interface uses coral accents, a rooftop photo hero, translucent search controls, and photographic category cards. Typography uses a plain sans-serif family with 18px body text and card descriptions, 16px controls and form labels, and 14px secondary metadata, expressed in relative units. Phone layouts stack search fields and service cards. The two local WebP images total approximately 455 KB; generated photos are illustrative category imagery and do not depict verified providers or venues.
 
 ## Try the complete journey
 

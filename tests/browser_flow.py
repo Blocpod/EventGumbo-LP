@@ -25,7 +25,7 @@ def checked(name):
     result['checks'].append(name)
 
 def sign_up(page, name, email, role):
-    page.get_by_role('button', name='Join the mix').click()
+    page.locator('#account-actions').get_by_role('button', name='Plan an event', exact=True).click()
     page.get_by_label('Your name', exact=True).fill(name)
     page.get_by_label('Email address', exact=True).fill(email)
     page.get_by_label('Password', exact=True).fill(PASSWORD)
@@ -76,7 +76,7 @@ with tempfile.TemporaryDirectory(prefix='eventgumbo-ui-') as directory:
             checked('No horizontal page overflow at 320, 390, 768 and 1440 CSS pixels')
             page.get_by_role('button', name='Food', exact=True).click()
             expect(page.locator('.service-card')).to_have_count(1)
-            page.get_by_role('button', name='The whole mix').click()
+            page.get_by_role('button', name='All services').click()
             page.get_by_label('Search services', exact=True).fill('no such provider')
             page.get_by_role('button', name='Find services').click()
             expect(page.get_by_role('heading', name='A fresh mix is out there.')).to_be_visible()
@@ -176,7 +176,7 @@ with tempfile.TemporaryDirectory(prefix='eventgumbo-ui-') as directory:
             calm = reduced.new_page()
             calm.goto(BASE+'/')
             assert calm.locator('.hero-copy').evaluate("el => getComputedStyle(el).opacity") == '1'
-            assert calm.locator('.ticker-track').evaluate("el => parseFloat(getComputedStyle(el).animationDuration) < .001 || getComputedStyle(el).animationName === 'none'")
+            assert calm.locator('html').evaluate("el => getComputedStyle(el).scrollBehavior === 'auto'")
             calm.keyboard.press('Tab')
             checked('Reduced-motion landing content stays visible and keyboard navigation responds')
             assert not errors, str(errors)

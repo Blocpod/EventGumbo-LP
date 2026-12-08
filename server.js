@@ -239,12 +239,12 @@ export function createApplication(options = {}) {
         throw new HttpError(404,'Page or action not found.');
       }
       requireValue(['GET','HEAD'].includes(req.method),'Method not allowed.',405);
-      const routes = new Map([['/','index.html'],['/app','app.html'],['/app/','app.html'],['/privacy','privacy.html'],['/terms','terms.html'],['/styles.css','styles.css'],['/app.css','app.css'],['/script.js','script.js'],['/app.js','app.js'],['/favicon.svg','favicon.svg'],['/robots.txt','robots.txt']]);
+      const routes = new Map([['/','index.html'],['/app','app.html'],['/app/','app.html'],['/privacy','privacy.html'],['/terms','terms.html'],['/styles.css','styles.css'],['/app.css','app.css'],['/script.js','script.js'],['/app.js','app.js'],['/favicon.svg','favicon.svg'],['/robots.txt','robots.txt'],['/assets/photos/rooftop-social.webp','assets/photos/rooftop-social.webp'],['/assets/photos/service-scenes.webp','assets/photos/service-scenes.webp']]);
       let file = routes.get(path);
       if (/^\/assets\/brand\/[a-z0-9-]+\.svg$/.test(path)) file = path.slice(1);
       requireValue(file,'Page not found.',404);
       const content = await readFile(join(root,file)).catch(() => { throw new HttpError(404,'Page not found.'); });
-      const ext = file.split('.').pop(), mime = {html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',txt:'text/plain'}[ext];
+      const ext = file.split('.').pop(), mime = {html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',webp:'image/webp',txt:'text/plain'}[ext];
       res.writeHead(200,{'Content-Type':`${mime}; charset=utf-8`}); res.end(req.method === 'HEAD' ? undefined : content);
     } catch (error) {
       if (res.headersSent) return res.end();
