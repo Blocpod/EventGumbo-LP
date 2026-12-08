@@ -4,10 +4,6 @@
 
 An event-services marketplace with public discovery and private planner and provider workspaces. Built by Blocpod.
 
-![Event Gumbo public service directory](docs/marketplace-desktop.png)
-
-[View the phone layout](docs/marketplace-mobile.png)
-
 ## Run
 
 Use **Node.js 24.22.3 or a newer patched Node 24 release**.
@@ -34,7 +30,7 @@ The local database persists under `.blocpod/runtime/`. Set `DATA_DIR` to a priva
 - Account data downloads and password-confirmed account deletion after active bookings are cancelled.
 - A payment-details screen that clearly shows checkout is disconnected and bookings remain unpaid.
 
-The interface retains the original brand artwork and cream, coral, yellow, blue, and green palette. Service illustrations represent categories rather than real provider photographs.
+The interface retains the original brand artwork with a restrained green and off-white visual system. It uses a plain sans-serif typeface, 18px body text and card descriptions, 16px controls and form labels, and 14px secondary metadata, all expressed in relative units. Phone layouts use one service card per row; larger text can reflow navigation and cards instead of squeezing them. Service illustrations represent categories rather than real provider photographs.
 
 ## Try the complete journey
 

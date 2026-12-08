@@ -78,7 +78,7 @@ with tempfile.TemporaryDirectory(prefix='eventgumbo-ui-') as directory:
             expect(page.locator('.service-card')).to_have_count(1)
             page.get_by_role('button', name='The whole mix').click()
             page.get_by_label('Search services', exact=True).fill('no such provider')
-            page.get_by_role('button', name='Find the good stuff').click()
+            page.get_by_role('button', name='Find services').click()
             expect(page.get_by_role('heading', name='A fresh mix is out there.')).to_be_visible()
             page.get_by_role('button', name='Explore the whole mix').click()
             page.locator('.service-card').first.get_by_role('button', name='View details for').click()
