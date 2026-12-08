@@ -1,250 +1,54 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Event Gumbo brings the people, places, and details for your event together in one simple place." />
-  <meta name="theme-color" content="#f4efe5" />
-  <title>Event Gumbo | Everything your event needs</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    .mix-core {
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      align-items: center;
-      justify-items: center;
-      text-align: center;
-      transform: none;
-    }
-    .core-topline {
-      width: 100%;
-      text-align: center;
-    }
-    .core-count {
-      align-self: center;
-      justify-self: center;
-      display: flex;
-      width: 100%;
-      min-width: 0;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .core-count span,
-    .core-count small {
-      display: block;
-      width: 100%;
-      text-align: center;
-    }
-    .core-count span {
-      font-variant-numeric: tabular-nums;
-    }
-    .core-footer {
-      width: 100%;
-      align-self: end;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Your people. Your kind of party. Discover venues and event professionals, compare quotes, and bring your event together with EventGumbo.">
+  <meta name="theme-color" content="#ffffff">
+  <title>EventGumbo | Your people. Your kind of party.</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/photos/rooftop-social.webp" as="image" imagesrcset="/assets/photos/rooftop-social-small.webp 800w, /assets/photos/rooftop-social.webp 1400w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/script.js" defer></script>
 </head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Event Gumbo home">
-      <span class="brand-mark" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </span>
-      <span class="brand-name">Event Gumbo</span>
-    </a>
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="#how">How it works</a>
-      <a href="#pros">For pros</a>
-      <a href="#early-access">Get early access</a>
-    </nav>
-    <a class="header-cta" href="#early-access">Join the list</a>
+<body class="landing-page">
+  <a class="skip-link" href="#top">Skip to content</a>
+  <header class="app-header site-header">
+    <a href="/" aria-label="EventGumbo home"><img class="wordmark" src="/assets/brand/event-gumbo-social.svg" alt="EventGumbo" width="250" height="50"></a>
+    <nav aria-label="Primary navigation"><a class="nav-item" href="#how">How it works</a><a class="nav-item" href="#pros">For pros</a><a class="nav-item" href="/app">Explore services</a></nav>
+    <a class="btn plan-cta" aria-label="Plan an event" href="/app?view=events"><span class="join-full">Plan an event</span><span class="join-short" aria-hidden="true">Plan event</span></a>
   </header>
-
-  <main id="top">
-    <section class="hero section-shell">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="live-dot"></span> A better way to pull an event together</p>
-        <h1>Everything your event needs.<br><em>In the mix.</em></h1>
-        <p class="hero-sub">Find the right people, compare your options, book with confidence, and keep every detail in one place.</p>
-
-        <form class="plan-box" id="plan-form">
-          <div class="field field-main">
-            <label for="event-type">What are you planning?</label>
-            <input id="event-type" name="event-type" type="text" placeholder="A rooftop birthday for 80 people" autocomplete="off" />
-          </div>
-          <div class="field compact-field">
-            <label for="location">Where?</label>
-            <input id="location" name="location" type="text" placeholder="Miami, FL" autocomplete="address-level2" />
-          </div>
-          <button type="submit" class="primary-button">
-            <span>Start the mix</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
+  <main class="landing-main" id="top">
+    <section class="hero discovery-hero">
+      <img class="hero-photo" src="/assets/photos/rooftop-social.webp" alt="" srcset="/assets/photos/rooftop-social-small.webp 800w, /assets/photos/rooftop-social.webp 1400w" sizes="100vw" width="1400" height="788" fetchpriority="high">
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy reveal"><h1>Your people.<br>Your kind of party.</h1><p class="hero-note">Discover venues and event pros.<br>Bring your perfect team together.</p><p class="hero-detail">A great celebration starts with an idea. What’s yours?</p></div>
+        <form class="search-bar hero-search" id="plan-form">
+          <label class="query-search" for="event-type"><span class="search-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span><span class="search-field"><span>What are you planning?</span><input id="event-type" name="event-type" type="text" placeholder="A rooftop birthday for 80" required maxlength="120" autocomplete="off"></span></label>
+          <label class="city-search" for="location"><span class="search-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="search-field"><span>Where?</span><input id="location" name="location" type="text" placeholder="City or area" maxlength="100" autocomplete="address-level2"></span></label>
+          <button class="btn search-submit" type="submit">Start the mix</button>
         </form>
-        <p class="microcopy">No endless calls. No mystery pricing. No crossed fingers.</p>
-      </div>
-
-      <div class="mix-stage reveal" aria-label="Event services coming together">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="mix-core">
-          <div class="core-topline">YOUR EVENT MIX</div>
-          <div class="core-count"><span id="mix-count">06</span><small>pieces ready</small></div>
-          <div class="core-footer">
-            <span>Miami</span>
-            <span>Sep 18</span>
-          </div>
-        </div>
-        <button class="mix-chip chip-one" data-label="Live music"><span>♫</span> Live music</button>
-        <button class="mix-chip chip-two" data-label="Photo"><span>◉</span> Photo</button>
-        <button class="mix-chip chip-three" data-label="Drinks"><span>✦</span> Drinks</button>
-        <button class="mix-chip chip-four" data-label="Lighting"><span>⌁</span> Lighting</button>
-        <button class="mix-chip chip-five" data-label="Food"><span>◇</span> Food</button>
-        <button class="mix-chip chip-six" data-label="Venue"><span>⌂</span> Venue</button>
-        <div class="stage-note">Tap a piece to remix</div>
       </div>
     </section>
-
-    <section class="ticker" aria-label="Popular services">
-      <div class="ticker-track">
-        <span>BANDS</span><i></i><span>DJS</span><i></i><span>BARTENDERS</span><i></i><span>PHOTOGRAPHERS</span><i></i><span>VENUES</span><i></i><span>CATERERS</span><i></i><span>RENTALS</span><i></i><span>PERFORMERS</span><i></i>
-        <span>BANDS</span><i></i><span>DJS</span><i></i><span>BARTENDERS</span><i></i><span>PHOTOGRAPHERS</span><i></i><span>VENUES</span><i></i><span>CATERERS</span><i></i><span>RENTALS</span><i></i><span>PERFORMERS</span><i></i>
+    <section class="discovery-content landing-categories" aria-labelledby="services-title">
+      <div class="section-topline"><h2 id="services-title">Bring your event to life.</h2><a class="text-button" href="/app">View all services</a></div>
+      <div class="discovery-tiles">
+        <a class="discovery-tile" href="/app?category=Live%20music"><span class="tile-image"><span class="photo-scene photo-music" role="img" aria-label="Illustrative live music performance"></span></span><span class="tile-content"><strong>Live music</strong><small>Find DJs, bands and live performers for any kind of event.</small></span></a>
+        <a class="discovery-tile" href="/app?category=Venues"><span class="tile-image"><span class="photo-scene photo-venue" role="img" aria-label="Illustrative rooftop event venue"></span></span><span class="tile-content"><strong>Venues</strong><small>Discover the perfect space, from rooftops to private halls.</small></span></a>
+        <a class="discovery-tile" href="/app?category=Photography"><span class="tile-image"><span class="photo-scene photo-photo" role="img" aria-label="Illustrative event photographer"></span></span><span class="tile-content"><strong>Photography</strong><small>Find your photographer. Keep the moments that matter.</small></span></a>
+        <a class="discovery-tile" href="/app?category=Food%20%26%20drinks"><span class="tile-image"><span class="photo-scene photo-food" role="img" aria-label="Illustrative cocktails and event catering"></span></span><span class="tile-content"><strong>Food &amp; drinks</strong><small>Bring everyone together over great food and drinks.</small></span></a>
       </div>
     </section>
-
-    <section class="how-section section-shell" id="how">
-      <div class="section-heading reveal">
-        <p class="eyebrow">HOW IT WORKS</p>
-        <h2>Less chasing.<br>More celebrating.</h2>
-      </div>
-
-      <div class="steps-grid">
-        <article class="step-card card-coral reveal">
-          <div class="step-number">01</div>
-          <div class="step-visual visual-brief" aria-hidden="true">
-            <div class="typed-line">Rooftop dinner</div>
-            <div class="typed-line short">80 guests</div>
-            <div class="typed-line tiny">Miami</div>
-          </div>
-          <h3>Tell us the plan</h3>
-          <p>Share the basics, the vibe, and what matters most. We turn it into a clear event brief.</p>
-        </article>
-
-        <article class="step-card card-yellow reveal">
-          <div class="step-number">02</div>
-          <div class="step-visual visual-stack" aria-hidden="true">
-            <div class="mini-profile profile-a"><span>DJ</span><b>4.9</b></div>
-            <div class="mini-profile profile-b"><span>BAR</span><b>5.0</b></div>
-            <div class="mini-profile profile-c"><span>PHOTO</span><b>4.8</b></div>
-          </div>
-          <h3>Meet your mix</h3>
-          <p>See available pros who fit the event, the budget, and each other. Compare without the chaos.</p>
-        </article>
-
-        <article class="step-card card-blue reveal">
-          <div class="step-number">03</div>
-          <div class="step-visual visual-check" aria-hidden="true">
-            <div class="check-ring"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/></svg></div>
-            <span>BOOKING BACKED</span>
-          </div>
-          <h3>Book it. We back it.</h3>
-          <p>Keep payments, messages, schedules, and backup support together through event day.</p>
-        </article>
-      </div>
+    <section class="how-section landing-section" id="how" aria-labelledby="how-title">
+      <div class="section-topline"><div><p class="eyebrow">LESS CHASING. MORE CELEBRATING.</p><h2 id="how-title">From “what if” to “see you there.”</h2></div></div>
+      <div class="steps-grid"><article class="step-card"><span class="step-icon" aria-hidden="true">✦</span><h3>Start with your idea.</h3><p>A birthday, a launch, a just-because dinner. Give your event a home, a budget, and a clear plan.</p></article><article class="step-card"><span class="step-icon" aria-hidden="true">◎</span><h3>Find your people.</h3><p>Explore services, save your favorites, and ask the right questions. Get a clear quote from each provider.</p></article><article class="step-card"><span class="step-icon" aria-hidden="true">✓</span><h3>Bring it together.</h3><p>Reserve the date, get your provider’s confirmation, and keep the details and conversations with your event.</p></article></div>
     </section>
-
-    <section class="feature-band" id="pros">
-      <div class="feature-copy reveal">
-        <p class="eyebrow light">BUILT FOR THE WHOLE EVENT</p>
-        <h2>The people who make it happen deserve better tools too.</h2>
-        <p>Event Gumbo gives great event pros a cleaner way to get discovered, send real quotes, manage bookings, and build lasting client relationships.</p>
-        <a href="#early-access" class="text-link">Join as an event pro <span>↗</span></a>
-      </div>
-      <div class="feature-board reveal" aria-label="Provider booking dashboard preview">
-        <div class="board-header">
-          <span>NEW REQUEST</span>
-          <span class="status-pill">GOOD FIT</span>
-        </div>
-        <div class="board-title">Sunset product launch</div>
-        <div class="board-meta"><span>120 guests</span><span>Oct 04</span><span>Miami Beach</span></div>
-        <div class="match-row">
-          <div class="match-score"><strong>94%</strong><small>match</small></div>
-          <div class="match-reasons"><span>Budget fits</span><span>Date open</span><span>12 miles away</span></div>
-        </div>
-        <div class="board-actions"><button>Pass</button><button class="send-quote">Send a quote</button></div>
-      </div>
-    </section>
-
-    <section class="trust-section section-shell">
-      <div class="trust-quote reveal">
-        <p>“The fun part should be the event.<br>Not finding people for it.”</p>
-      </div>
-      <div class="trust-grid">
-        <article class="trust-item reveal">
-          <span class="trust-icon">✓</span>
-          <h3>Clear from the start</h3>
-          <p>Real availability, useful price ranges, and details that help you decide.</p>
-        </article>
-        <article class="trust-item reveal">
-          <span class="trust-icon">◎</span>
-          <h3>People you can trust</h3>
-          <p>Better profiles, meaningful reviews, and verification where it matters.</p>
-        </article>
-        <article class="trust-item reveal">
-          <span class="trust-icon">↻</span>
-          <h3>Support when plans change</h3>
-          <p>Help before event day, not just a refund after something goes wrong.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="signup-section" id="early-access">
-      <div class="signup-orb orb-left" aria-hidden="true"></div>
-      <div class="signup-orb orb-right" aria-hidden="true"></div>
-      <div class="signup-content reveal">
-        <p class="eyebrow">COMING TO THE FIRST CITIES SOON</p>
-        <h2>Let’s get something<br>good cooking.</h2>
-        <p>Join the early list for launch access, local updates, and a chance to shape what we build.</p>
-        <form class="signup-form" name="early-access" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="early-access" />
-          <p class="hidden-field"><label>Do not fill this out: <input name="bot-field" /></label></p>
-          <label class="sr-only" for="email">Email address</label>
-          <input id="email" name="email" type="email" placeholder="you@email.com" required />
-          <select name="role" aria-label="I am a">
-            <option value="planning">Planning an event</option>
-            <option value="pro">An event professional</option>
-            <option value="venue">A venue</option>
-          </select>
-          <button type="submit">Get early access</button>
-        </form>
-        <p class="form-note" id="form-note">No spam. Just the good stuff.</p>
-      </div>
-    </section>
+    <section class="pro-section landing-section" id="pros" aria-labelledby="pro-title"><div class="pro-copy"><p class="eyebrow">YOU MAKE THE GOOD TIMES HAPPEN</p><h2 id="pro-title">Bring your talent.<br>Find your next great client.</h2><p>For the musicians, makers, hosts, and hospitality pros. Publish your services, talk directly with planners, and send quotes that make the details clear.</p><a class="btn" href="/app?view=events">Join as an event pro</a></div><div class="pro-image"><span class="photo-scene photo-music" role="img" aria-label="Illustrative live music performance"></span></div></section>
+    <section class="signup-section" id="early-access" aria-labelledby="signup-title"><div class="signup-content"><p class="eyebrow">GOOD THINGS ARE COMING TOGETHER</p><h2 id="signup-title">Be part of the next good thing.</h2><p>Join the early list for launch access and local updates. Help shape what we build next.</p><form class="signup-form" name="early-access" method="POST" action="/api/waitlist"><p class="hidden-field"><label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><label class="sr-only" for="email">Email address</label><input id="email" name="email" type="email" placeholder="Your email address" autocomplete="email" required><select name="role" aria-label="I am a"><option value="planning">Planning an event</option><option value="pro">An event professional</option><option value="venue">A venue</option></select><button class="btn" type="submit">Get early access</button></form><p class="form-note" id="form-note" role="status">No spam. Just the good stuff.</p></div></section>
   </main>
-
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="#top">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="brand-name">Event Gumbo</span>
-    </a>
-    <p>Everything your event needs. In the mix.</p>
-    <div class="footer-links"><a href="#how">How it works</a><a href="#pros">For pros</a><a href="#early-access">Early access</a></div>
-    <span class="copyright">© <span id="year"></span> Event Gumbo</span>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="toast-icon">✓</span>
-    <div><strong>Your mix is started.</strong><small>We’ll show you the right next step.</small></div>
-  </div>
-
-  <script src="script.js"></script>
+  <footer class="app-footer"><a href="/">Your people. Your kind of party.</a><div><a href="/app">Explore</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div><span>© <span id="year"></span> EventGumbo · Built by Blocpod</span></footer>
 </body>
 </html>
