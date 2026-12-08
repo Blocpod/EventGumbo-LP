@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 const fixture=mkdtempSync(join(tmpdir(),'eventgumbo-mutation-'));
 try{
   mkdirSync(join(fixture,'lib'));mkdirSync(join(fixture,'tests'));
-  for(const file of ['package.json','server.js','lib/security.js','lib/payments.js','tests/application.test.js'])copyFileSync(file,join(fixture,file));
+  for(const file of ['package.json','server.js','lib/security.js','lib/payments.js','lib/static.js','tests/application.test.js'])copyFileSync(file,join(fixture,file));
   const source=readFileSync('lib/store.js','utf8'),original="quote && quote.planner_id === userId, 'Quote not found.'";
   assert.ok(source.includes(original),'Expected ownership guard not found; review the mutation check after changes.');
   writeFileSync(join(fixture,'lib/store.js'),source.replace(original,"quote, 'Quote not found.'"));

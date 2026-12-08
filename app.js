@@ -15,9 +15,11 @@ const amount = value => {
   if (!/^\d{1,7}(\.\d{1,2})?$/.test(value)) throw new Error('Enter a price with up to two decimal places.');
   const [dollars,cents=''] = value.split('.'); return Number(dollars) * 100 + Number(cents.padEnd(2,'0'));
 };
-let notificationTimer, refreshId = 0;
+let notificationTimer, refreshId = 0, sessionReady = Promise.resolve();
+state.loadingListings = true;
 function notify(message) { const n = document.getElementById('notification'); n.textContent = message; n.classList.add('show'); clearTimeout(notificationTimer); notificationTimer = setTimeout(() => n.classList.remove('show'),5500); }
 async function api(path, options = {}) {
+  if (options.method && !['GET','HEAD'].includes(options.method)) await sessionReady;
   const response = await fetch(path,{ credentials:'same-origin',...options,headers:{ 'Content-Type':'application/json','X-CSRF-Token':state.csrf,...options.headers },body:options.body ? JSON.stringify(options.body) : undefined });
   const data = await response.json().catch(() => ({error:'The server returned an unexpected response.'}));
   if (!response.ok) throw new Error(data.error || 'Unable to complete this action.');
@@ -60,22 +62,24 @@ function navigation() {
   document.getElementById('account-actions').innerHTML = `${state.user?`<button class="text-button signout-link" data-action="logout">Sign out</button><button class="avatar" data-action="account" aria-label="Account settings for ${e(state.user.name)}">${e(state.user.name.split(' ').map(v=>v[0]).slice(0,2).join('').toUpperCase())}</button>`:'<button class="text-button signin-link" data-action="login">Sign in</button>'}<button class="btn plan-cta" data-action="${planAction}" aria-label="${planLabel}"><span class="join-full">${planLabel}</span><span class="join-short" aria-hidden="true">${state.user?.role==='pro'?'Add service':'Plan event'}</span></button>`;
 }
 function navigate(view) { state.view = ['explore','events','inbox','bookings'].includes(view) ? view : 'explore'; history.pushState({},'',`/app?view=${state.view}`); refresh(); window.scrollTo({top:0,behavior:'auto'}); }
-async function refresh() {
+async function refresh(preloadedListings = null) {
   const current = ++refreshId;
   navigation();
   main.classList.toggle('discovery-main', state.view === 'explore');
   try {
     if (state.view === 'explore') {
-      const data = await api('/api/listings'); if (current !== refreshId) return;
+      const data = await (preloadedListings || api('/api/listings')); if (current !== refreshId) return;
+      const keepInitialControls = state.loadingListings && main.querySelector('#search-form');
+      state.loadingListings = false;
       state.listings = data.listings; state.saved = data.saved; state.categories = data.categories;
-      renderExplore();
+      if (keepInitialControls) renderResults(); else renderExplore();
     } else if (!state.user) renderAuthWall();
     else { const data = await api('/api/dashboard'); if (current !== refreshId) return; state.data = data; renderWorkspace(); }
     document.title = `${{explore:'Find your people',events:state.user?.role==='pro'?'Your services':'Your events',inbox:'Your conversations',bookings:'Your bookings'}[state.view]} | Event Gumbo`;
   } catch (error) { main.innerHTML = `<div class="empty-state"><h1>Let’s try that again.</h1><p role="alert">${e(error.message)}</p><button class="btn" data-action="refresh">Retry</button></div>`; }
 }
 function renderExplore() {
-  main.innerHTML = `<section class="discovery-hero"><img class="hero-photo" src="/assets/photos/rooftop-social.webp" alt="" width="1672" height="941" fetchpriority="high"><div class="hero-wash" aria-hidden="true"></div><div class="hero-inner"><div class="hero-copy"><h1>Your people.<br>Your kind of party.</h1><p class="hero-note">Discover venues and event pros.<br>Bring your perfect team together.</p><p class="hero-detail">From the first idea to the final detail. All in one place.</p></div><form class="search-bar hero-search" id="search-form" role="search"><label class="query-search"><span class="search-icon">${searchIcon}</span><span class="search-field"><span>What do you need?</span><input name="q" aria-label="Search services" placeholder="Music, food, photography…" value="${e(state.q)}" maxlength="100"></span></label><label class="city-search"><span class="search-icon">${locationIcon}</span><span class="search-field"><span>Where is your event?</span><input name="city" aria-label="Search city" placeholder="City or area" value="${e(state.city)}" maxlength="100"></span></label><button class="btn search-submit" type="submit">Find services</button></form></div></section>
+  main.innerHTML = `<section class="discovery-hero"><img class="hero-photo" src="/assets/photos/rooftop-social.webp" alt="" srcset="/assets/photos/rooftop-social-small.webp 800w, /assets/photos/rooftop-social.webp 1400w" sizes="100vw" width="1400" height="788" fetchpriority="high"><div class="hero-wash" aria-hidden="true"></div><div class="hero-inner"><div class="hero-copy"><h1>Your people.<br>Your kind of party.</h1><p class="hero-note">Discover venues and event pros.<br>Bring your perfect team together.</p><p class="hero-detail">From the first idea to the final detail. All in one place.</p></div><form class="search-bar hero-search" id="search-form" role="search"><label class="query-search"><span class="search-icon">${searchIcon}</span><span class="search-field"><span>What do you need?</span><input name="q" aria-label="Search services" placeholder="Music, food, photography…" value="${e(state.q)}" maxlength="100"></span></label><label class="city-search"><span class="search-icon">${locationIcon}</span><span class="search-field"><span>Where is your event?</span><input name="city" aria-label="Search city" placeholder="City or area" value="${e(state.city)}" maxlength="100"></span></label><button class="btn search-submit" type="submit">Find services</button></form></div></section>
     <section class="discovery-content" aria-label="Discover event services"><div class="section-topline"><h2>Bring your event to life.</h2><button class="text-button" data-action="all-services">View all services</button></div><div class="discovery-tiles">${categoryTiles()}</div><section class="providers-section" id="provider-section" aria-label="Service providers"><div class="results-heading"><div><p class="eyebrow">THE PEOPLE WHO MAKE IT HAPPEN</p><h2>${state.onlySaved?'Your shortlist':'Build your event team.'}</h2><p class="subtle" id="result-count" aria-live="polite"></p></div><div class="results-controls"><button class="text-button" data-action="saved" aria-pressed="${state.onlySaved}">${state.onlySaved?'See all services':'Your shortlist'}</button><select id="max-price" name="max" form="search-form" aria-label="Maximum starting price"><option value="">Any starting price</option>${[50000,100000,200000].map(v=>`<option value="${v}" ${String(v)===state.max?'selected':''}>Up to ${money(v)}</option>`).join('')}</select><select id="sort" aria-label="Sort services"><option value="recommended" ${state.sort==='recommended'?'selected':''}>Newest providers</option><option value="low" ${state.sort==='low'?'selected':''}>Starting price: low</option><option value="high" ${state.sort==='high'?'selected':''}>Starting price: high</option></select></div></div><div class="categories" aria-label="Filter service category">${['',...state.categories].map(c=>`<button class="category" data-action="category" data-category="${e(c)}" aria-pressed="${state.category===c}">${e(c || 'All services')}</button>`).join('')}</div><div id="service-results"></div></section>
     <aside class="sample-note"><p>Sample profiles are fictional examples and cannot receive requests. Photos illustrate service categories. Registered providers can publish services and receive in-app requests.</p><button class="text-button" data-action="become-pro">Bring your business</button></aside></section>`;
   document.getElementById('search-form').addEventListener('submit',event => {
@@ -89,6 +93,11 @@ function scrollToProviders() {
   document.getElementById('provider-section')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 function renderResults() {
+  if (state.loadingListings) {
+    document.getElementById('result-count').textContent = 'Loading services…';
+    document.getElementById('service-results').innerHTML = '<div class="loading-state" role="status">Finding your event team…</div>';
+    return;
+  }
   let listings = state.listings.filter(l => (!state.category || l.category===state.category || (state.category==='Food & drinks' && ['Food','Drinks'].includes(l.category))) && (!state.onlySaved || state.saved.includes(l.id)) && (!state.q || `${l.title} ${l.description} ${l.category}`.toLowerCase().includes(state.q.toLowerCase())) && (!state.city || l.city.toLowerCase().includes(state.city.toLowerCase())) && (!state.max || l.price_cents<=Number(state.max)));
   if (state.sort!=='recommended') listings.sort((a,b)=>state.sort==='low'?a.price_cents-b.price_cents:b.price_cents-a.price_cents);
   document.getElementById('result-count').textContent = `${listings.length} service${listings.length===1?'':'s'}${state.category?` · ${state.category}`:''} · Prices are starting estimates`;
@@ -234,6 +243,23 @@ dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dia
 document.getElementById('account-settings').addEventListener('click',account);
 window.addEventListener('popstate',()=>{state.view=new URLSearchParams(location.search).get('view')||'explore';refresh();});
 (async()=>{
-  try{const session=await api('/api/session');state.user=session.user;state.csrf=session.csrf;const params=new URLSearchParams(location.search);state.view=['events','inbox','bookings'].includes(params.get('view'))?params.get('view'):'explore';state.q=params.get('q')||'';state.city=params.get('city')||'';state.category=[...Object.keys(icons),'Food & drinks'].includes(params.get('category'))?params.get('category'):'';state.draftTitle=params.get('draft')==='1'?(params.get('title')||'').slice(0,120):'';await refresh();if(state.user?.role==='planner'&&state.draftTitle)newEvent();}
+  try {
+    const params = new URLSearchParams(location.search);
+    state.view = ['events','inbox','bookings'].includes(params.get('view')) ? params.get('view') : 'explore';
+    state.q = params.get('q') || ''; state.city = params.get('city') || '';
+    state.category = [...Object.keys(icons),'Food & drinks'].includes(params.get('category')) ? params.get('category') : '';
+    state.draftTitle = params.get('draft') === '1' ? (params.get('title') || '').slice(0,120) : '';
+    const initialView = state.view;
+    const sessionPromise = api('/api/session').then(session => {state.user=session.user;state.csrf=session.csrf;return session;});
+    sessionReady = sessionPromise;
+    const listingsPromise = initialView === 'explore' ? api('/api/listings') : Promise.resolve(null);
+    if (initialView === 'explore') {
+      state.categories = Object.keys(icons); navigation(); main.classList.add('discovery-main'); renderExplore();
+    }
+    const [session,listings] = await Promise.all([sessionPromise,listingsPromise]);
+    state.user = session.user; state.csrf = session.csrf;
+    await refresh(state.view === initialView ? listings : null);
+    if (state.user?.role === 'planner' && state.draftTitle) newEvent();
+  }
   catch(error){main.innerHTML=`<section class="empty-state"><h1>The mix needs a moment.</h1><p role="alert">${e(error.message)}</p><p>Start the Event Gumbo application server, then reload this page.</p><a class="btn" href="/app">Try again</a></section>`;}
 })();

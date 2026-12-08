@@ -141,12 +141,37 @@ test('password-confirmed deletion removes private records and revokes all sessio
 });
 test('source/config/database paths are never served; headers restrict scripts, framing and caching',async()=>{
   for(const path of ['/server.js','/package.json','/lib/store.js','/.git/config','/.env','/.blocpod/build-record.json','/.blocpod/runtime/eventgumbo.sqlite','/assets/brand/../../server.js','/assets/brand/%2e%2e/%2e%2e/server.js'])assert.equal((await fetch(base+path)).status,404,path);
-  const response=await fetch(base+'/app');assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy'),/script-src 'self'/);assert.ok(!response.headers.get('content-security-policy').includes('unsafe-inline'));assert.equal(response.headers.get('x-frame-options'),'DENY');assert.equal(response.headers.get('cache-control'),'no-store');
+  const response=await fetch(base+'/app');assert.equal(response.status,200);assert.match(response.headers.get('content-security-policy'),/script-src 'self'/);assert.ok(!response.headers.get('content-security-policy').includes('unsafe-inline'));assert.equal(response.headers.get('x-frame-options'),'DENY');assert.equal(response.headers.get('cache-control'),'public, max-age=0, must-revalidate');
   for(const path of ['/','/app','/privacy','/terms','/styles.css','/app.css','/app.js','/script.js','/favicon.svg'])assert.equal((await fetch(base+path)).status,200,path);
 });
 test('database survives reopening without reseeding or losing records',async()=>{
   const count=app.db.prepare('SELECT count(*) AS n FROM events').get().n;
   const second=createApplication({directory,origin,seedDemo:true});assert.equal(second.db.prepare('SELECT count(*) AS n FROM events').get().n,count);assert.equal(second.db.prepare('SELECT count(*) AS n FROM listings WHERE demo=1').get().n,8);second.db.close();
+});
+test('public assets compress, revalidate and invalidate without caching account data',async()=>{
+  const plain=await fetch(base+'/app.js',{headers:{'Accept-Encoding':'identity'}});
+  const source=await plain.text(), etag=plain.headers.get('etag');
+  const zipped=await fetch(base+'/app.js',{headers:{'Accept-Encoding':'gzip'}});
+  assert.equal(zipped.headers.get('content-encoding'),'gzip');
+  assert.equal(await zipped.text(),source);
+  assert.ok(Number(zipped.headers.get('content-length'))<Buffer.byteLength(source)/2);
+  assert.equal(zipped.headers.get('vary'),'Accept-Encoding');
+  const unchanged=await fetch(base+'/app.js',{headers:{'If-None-Match':etag}});
+  assert.equal(unchanged.status,304);assert.equal(await unchanged.text(),'');
+  const changed=await fetch(base+'/app.js',{headers:{'If-None-Match':'W/"old-version"'}});
+  assert.equal(changed.status,200);assert.equal(await changed.text(),source);
+  const disabled=await fetch(base+'/app.js',{headers:{'Accept-Encoding':'gzip;q=0'}});
+  assert.equal(disabled.headers.get('content-encoding'),null);
+  const head=await fetch(base+'/app.js',{method:'HEAD',headers:{'Accept-Encoding':'gzip'}});
+  assert.equal(head.headers.get('content-length'),zipped.headers.get('content-length'));assert.equal(await head.text(),'');
+  for(const path of ['/api/session','/api/listings','/api/dashboard']) {
+    const response=await planner.request(path);
+    assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(response.headers.get('etag'),null);
+  }
+  for(const [path,mime] of [['/assets/fonts/manrope-latin.woff','font/woff'],['/assets/photos/rooftop-social-small.webp','image/webp']]) {
+    const response=await fetch(base+path);assert.equal(response.status,200);assert.equal(response.headers.get('content-type'),mime);
+  }
+  assert.equal((await fetch(base+'/assets/fonts/OFL.txt')).status,404);
 });
 test('production rejects an insecure origin before accepting customer data',()=>{
   assert.throws(()=>createApplication({directory,origin:'http://localhost:4000',production:true}),/HTTPS/);

@@ -30,7 +30,9 @@ The local database persists under `.blocpod/runtime/`. Set `DATA_DIR` to a priva
 - Account data downloads and password-confirmed account deletion after active bookings are cancelled.
 - A payment-details screen that clearly shows checkout is disconnected and bookings remain unpaid.
 
-The Liquid Social interface uses coral accents, a rooftop photo hero, translucent search controls, and photographic category cards. Typography uses a plain sans-serif family with 18px body text and card descriptions, 16px controls and form labels, and 14px secondary metadata, expressed in relative units. Phone layouts stack search fields and service cards. The two local WebP images total approximately 455 KB; generated photos are illustrative category imagery and do not depict verified providers or venues.
+Manrope is served locally as a 28 KB Latin variable WOFF with optional display, so no third-party font stylesheet delays rendering. Public static files support gzip and ETag revalidation; API responses remain `no-store`. Discovery renders before session/listing requests finish, and those initial requests run concurrently.
+
+The Liquid Social interface uses coral accents, a rooftop photo hero, translucent search controls, and photographic category cards. Typography uses a plain sans-serif family with 18px body text and card descriptions, 16px controls and form labels, and 14px secondary metadata, expressed in relative units. Phone layouts stack search fields and service cards. The desktop WebP images total approximately 200 KB, with a 36 KB hero variant for smaller screens; generated photos are illustrative category imagery and do not depict verified providers or venues.
 
 ## Try the complete journey
 

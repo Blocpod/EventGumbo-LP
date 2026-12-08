@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { openStore, id, categories, transaction, acceptQuote } from './lib/store.js';
 import { token, hashToken, same, HttpError, requireValue, text, integer, date, hashPassword, verifyPassword, createLimiter } from './lib/security.js';
 import { checkoutUnavailable } from './lib/payments.js';
+import { staticResponder } from './lib/static.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const json = (res, status, value) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(value)); };
@@ -21,6 +22,7 @@ async function body(req) {
   catch (error) { if (error instanceof HttpError) throw error; throw new HttpError(400, 'Invalid JSON.'); }
 }
 export function createApplication(options = {}) {
+  const serveStatic = staticResponder();
   const origin = options.origin || process.env.APP_ORIGIN || 'http://127.0.0.1:3000';
   const originUrl = new URL(origin);
   const production = options.production ?? process.env.NODE_ENV === 'production';
@@ -64,7 +66,7 @@ export function createApplication(options = {}) {
     res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
+    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'");
     res.setHeader('Cache-Control', 'no-store');
     if (production) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
     try {
@@ -239,13 +241,12 @@ export function createApplication(options = {}) {
         throw new HttpError(404,'Page or action not found.');
       }
       requireValue(['GET','HEAD'].includes(req.method),'Method not allowed.',405);
-      const routes = new Map([['/','index.html'],['/app','app.html'],['/app/','app.html'],['/privacy','privacy.html'],['/terms','terms.html'],['/styles.css','styles.css'],['/app.css','app.css'],['/script.js','script.js'],['/app.js','app.js'],['/favicon.svg','favicon.svg'],['/robots.txt','robots.txt'],['/assets/photos/rooftop-social.webp','assets/photos/rooftop-social.webp'],['/assets/photos/service-scenes.webp','assets/photos/service-scenes.webp']]);
+      const routes = new Map([['/','index.html'],['/app','app.html'],['/app/','app.html'],['/privacy','privacy.html'],['/terms','terms.html'],['/styles.css','styles.css'],['/app.css','app.css'],['/script.js','script.js'],['/app.js','app.js'],['/favicon.svg','favicon.svg'],['/robots.txt','robots.txt'],['/assets/fonts/manrope-latin.woff','assets/fonts/manrope-latin.woff'],['/assets/photos/rooftop-social-small.webp','assets/photos/rooftop-social-small.webp'],['/assets/photos/rooftop-social.webp','assets/photos/rooftop-social.webp'],['/assets/photos/service-scenes.webp','assets/photos/service-scenes.webp']]);
       let file = routes.get(path);
       if (/^\/assets\/brand\/[a-z0-9-]+\.svg$/.test(path)) file = path.slice(1);
       requireValue(file,'Page not found.',404);
       const content = await readFile(join(root,file)).catch(() => { throw new HttpError(404,'Page not found.'); });
-      const ext = file.split('.').pop(), mime = {html:'text/html',js:'text/javascript',css:'text/css',svg:'image/svg+xml',webp:'image/webp',txt:'text/plain'}[ext];
-      res.writeHead(200,{'Content-Type':`${mime}; charset=utf-8`}); res.end(req.method === 'HEAD' ? undefined : content);
+      return serveStatic(req,res,file,content);
     } catch (error) {
       if (res.headersSent) return res.end();
       if (!(error instanceof HttpError)) console.error('Request failed:',error.name);
